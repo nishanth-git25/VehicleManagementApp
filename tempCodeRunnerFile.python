@@ -1,0 +1,71 @@
+# class User:
+#     role = "user"
+#     def __init__(self,name,email,password):
+#         self.name = name
+#         self.email = email
+#         self.password = password
+#         self.login_status=False
+
+#     def login(self,email,password):
+#         if email==self.email and password==self.password:
+#             print("Login Success")
+#             self.login_status=True
+#         else:
+#             print("Login Denied")    
+
+#     def logout(self):
+#         if self.login_status==True:
+#             self.login_status=False
+#             print("Logout Success")
+#         else:
+#             print("You are not logged in yet")    
+
+class Account:
+
+    def __init__(self,name,email,password,amount):
+        self.name = name
+        self.email = email
+        self.password = password
+        self.__bal = amount
+        self.login_status=False
+
+    def login(self,email,password):
+        if email==self.email and password==self.password:
+            print("Login Success")
+            self.login_status=True
+        else:
+            print("Login Denied")    
+
+    def get_balance(self):
+        if self.login_status==True:
+            print(f"Balance = {self.__bal}") 
+        else :
+            print("Please Login First") 
+
+    def deposit(self,amount):
+        if self.login_status==True:
+            self.__bal+=amount
+            print(f"Amount Rs {amount}\- deposited")
+        else :
+            print("Please Login First") 
+    def withdraw(self,amount):
+            if self.login_status==True and amount < self.__bal:
+                self.__bal -= amount
+                print(f"Amount Rs {amount}\- withdrawed")
+            else :
+                print("something went wrong")         
+
+    def logout(self):
+        if self.login_status==True:
+            self.login_status=False
+            print("Logout Success")
+        else:
+            print("You are not logged in yet")
+
+s = Account("Nishanth","nsn@gmail.com","nsn@1025",4000)
+s.login("nsn@gmail.com","nsn@1025")
+s.get_balance()
+s.deposit(1000)
+s.withdraw(3000)
+s.get_balance()
+s.logout()

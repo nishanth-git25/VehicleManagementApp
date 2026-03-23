@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block navbar %}
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container justify-content-center">
+      <a class="navbar-brand font-weight-bold text-white" href="/admin">Welcome to Admin</a>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav text-center">
+          <li class="nav-item"><a class="nav-link" href="/admin">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/admin_users/">Users</a></li>
+          <li class="nav-item"><a class="nav-link" href="/search">Search</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/summary">Summary</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/admin_editprofile">Edit Profile</a></li>
+          <li class="nav-item"><a class="nav-link" href="/login">Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid text-center font-weight-bold py-3 shadow mt-5" style="background-color: aquamarine;">
+  <h3 class="mb-0">Summary Dashboard</h3>
+</div>
+<div class="row">
+    <div class="col-md-6">
+        <canvas id="revenueChart"></canvas>
+    </div>
+    <div class="col-md-6">
+        <canvas id="occupancyChart"></canvas>
+    </div>
+</div>
+
+
+
+
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    // We wrap the Jinja tags in quotes so VS Code thinks it's just a regular string.
+    // .replace(/&quot;/g, '"') ensures the quotes don't break the JSON.
+    
+    const lotNames = JSON.parse('{{ lot_names | tojson | safe }}');
+    const revenues = JSON.parse('{{ revenues | tojson | safe }}');
+    
+    // For the occupancy array, we build it in Python/Jinja first, then parse
+    const occupancyData = JSON.parse('{{ [total_available|default(0), total_occupied|default(0)] | tojson | safe }}');
+
+    // Revenue Chart
+    new Chart(document.getElementById('revenueChart'), {
+        type: 'doughnut',
+        data: {
+            labels: lotNames,
+            datasets: [{
+                data: revenues,
+                backgroundColor: ['#4caf50', '#2196f3', '#ff9800', '#9c27b0', '#f44336']
+            }]
+        },
+        options: { responsive: true }
+    });
+
+    // Occupancy Chart
+    new Chart(document.getElementById('occupancyChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Available', 'Occupied'],
+            datasets: [{
+                label: 'Spots',
+                data: occupancyData,
+                backgroundColor: ['#4caf50', '#f44336']
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+</script>
+{% endblock %}

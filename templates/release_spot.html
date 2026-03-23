@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}Vehicle Parking App - Release Spot & Pay{% endblock %}
+
+{% block navbar %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">Welcome to User Dashboard, {{ username }}</a>
+    <div class="collapse navbar-collapse justify-content-end">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="/user">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="/user/summary">Summary</a></li>
+        <li class="nav-item"><a class="nav-link" href="/editprofile">Edit Profile</a></li>
+        <li class="nav-item"><a class="nav-link" href="/login">Logout</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5 pt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow">
+        <div class="card-header bg-danger text-white text-center">
+          <h4>Release Spot & Complete Payment</h4>
+        </div>
+        <div class="card-body">
+          <form method="POST" action="/user/release_spot/{{ spot_id }}">
+            
+            <div class="row">
+                <div class="col-6 mb-3">
+                    <label class="font-weight-bold">Spot ID:</label>
+                    <input type="text" class="form-control-plaintext border-bottom" name="spot_id" value="{{ spot_id }}" readonly>
+                </div>
+                <div class="col-6 mb-3">
+                    <label class="font-weight-bold">Vehicle Number:</label>
+                    <input type="text" class="form-control-plaintext border-bottom" name="vehicle_no" value="{{ vehicle_no }}" readonly>
+                </div>
+            </div>
+
+            <div class="form-group mb-3">
+              <label class="font-weight-bold">Parking Duration:</label>
+              <p class="small text-muted mb-0">From: {{ parking_time }}</p>
+              <p class="small text-muted">To: {{ releasing_time }}</p>
+            </div>
+
+            <hr>
+
+            <div class="text-center my-4">
+                <h5 class="mb-1">Total Amount Due</h5>
+                <h2 class="text-primary font-weight-bold">₹{{ total_cost }}</h2>
+                
+                <div class="py-3">
+                    <p class="mb-2 text-muted">Scan with any UPI App (Paytm, PhonePe, GPay)</p>
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=9849341072@ybl&pn=NS Nishanth&am={{ total_cost }}&cu=INR" 
+                         alt="UPI Payment QR Code" class="img-thumbnail shadow-sm">
+                </div>
+            </div>
+
+            <div class="form-group mb-4">
+              <label class="font-weight-bold text-danger">Transaction ID / UTR (Optional):</label>
+              <input type="text" class="form-control" name="transaction_id" placeholder="Enter 12-digit UTR number" required>
+              <small class="form-text text-muted">Please enter the ID after completing the payment.</small>
+            </div>
+
+            <div class="text-center mt-4">
+              <button type="submit" class="btn btn-success btn-lg btn-block mb-2">I Have Paid & Release Spot</button>
+              <a href="/user" class="btn btn-outline-secondary btn-block">Cancel</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
